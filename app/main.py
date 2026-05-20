@@ -51,7 +51,7 @@ def root():
 @app.get("/dashboard")
 def dashboard(request: Request):
     """Render dashboard page."""
-    return templates.TemplateResponse("dashboard.html", {"request": request})
+    return templates.TemplateResponse(request, "dashboard.html")
 
 
 @app.get("/contacts")
@@ -87,9 +87,9 @@ def contacts_page(
         })
 
     return templates.TemplateResponse(
+        request,
         "contacts.html",
         {
-            "request": request,
             "contacts": contacts,
             "page": page,
             "per_page": per_page,
@@ -139,9 +139,9 @@ def deals_page(
         })
 
     return templates.TemplateResponse(
+        request,
         "deals.html",
         {
-            "request": request,
             "deals": deals,
             "page": page,
             "per_page": per_page,
@@ -171,8 +171,9 @@ def deal_detail_page(
 
     if deal is None:
         return templates.TemplateResponse(
+            request,
             "deal_detail.html",
-            {"request": request, "deal": None, "activities": []},
+            {"deal": None, "activities": []},
             status_code=404,
         )
 
@@ -200,6 +201,7 @@ def deal_detail_page(
     }
 
     return templates.TemplateResponse(
+        request,
         "deal_detail.html",
-        {"request": request, "deal": deal_data, "activities": activities},
+        {"deal": deal_data, "activities": activities},
     )

@@ -4,7 +4,7 @@ Handles /auth/login, /auth/register, and /auth/me endpoints.
 """
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from sqlalchemy.orm import Session
 
 from app.auth.dependencies import get_current_user
@@ -21,13 +21,12 @@ class TokenResponse(BaseModel):
 
 
 class UserResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     username: str
     email: str
     is_active: bool
-
-    class Config:
-        from_attributes = True
 
 
 @router.post("/login", response_model=TokenResponse)
